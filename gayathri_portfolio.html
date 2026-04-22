@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gayathri Narayanan — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #080808;
+      --white: #f5f5f0;
+      --grey-box: #1a1a1a;
+      --grey-text: #c8c8c2;
+      --border: rgba(255,255,255,0.18);
+      --accent: #ffffff;
+      --dim: rgba(255,255,255,0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--grey-text);
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── CURSOR ── */
+    body { cursor: crosshair; }
+
+    /* ── GRID LINES BG ── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(var(--dim) 1px, transparent 1px),
+        linear-gradient(90deg, var(--dim) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── WRAPPER ── */
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 14vw, 11rem);
+      line-height: 0.88;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    .hero-name span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.35);
+    }
+
+    .hero-tagline {
+      margin-top: 2.5rem;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      color: var(--grey-text);
+      max-width: 520px;
+      line-height: 1.6;
+      animation: fadeUp 1s 0.25s ease both;
+    }
+
+    .hero-meta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      animation: fadeUp 1s 0.35s ease both;
+    }
+
+    .hero-meta span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+    }
+
+    .hero-deco {
+      position: absolute;
+      right: -60px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28vw;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      pointer-events: none;
+      line-height: 1;
+      animation: fadeIn 1.5s 0.5s ease both;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.2em;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── GREY BOX ── */
+    .box {
+      background: var(--grey-box);
+      border: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+      position: relative;
+    }
+
+    .box::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 2rem; right: 2rem;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    }
+
+    .box-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 1.2rem;
+    }
+
+    .box p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--white);
+      font-weight: 300;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--grey-box);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(255,255,255,0.5);
+      transform: translateY(-4px);
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .skill-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--grey-text);
+      font-style: italic;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+    }
+
+    /* ── ACHIEVEMENTS ── */
+    .achievements-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .achievement {
+      background: var(--grey-box);
+      border: 1px solid var(--border);
+      padding: 1.8rem 2.2rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      transition: border-color 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .achievement:hover {
+      border-color: rgba(255,255,255,0.45);
+      background: #212121;
+    }
+
+    .achievement::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .achievement:hover::before { opacity: 1; }
+
+    .achievement-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.2);
+      padding-top: 0.2rem;
+      min-width: 2.5rem;
+    }
+
+    .achievement-content {}
+
+    .achievement-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .achievement-detail {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--grey-text);
+      font-style: italic;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── TRAINING ── */
+    .training-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .training-pill {
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      background: var(--grey-box);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .training-pill:hover {
+      border-color: rgba(255,255,255,0.6);
+      color: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .footer-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .footer-copy {
+      margin-top: 0.8rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.15);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- HERO -->
+<header>
+  <div class="wrapper">
+    <p class="hero-label">Portfolio · 2025</p>
+    <h1 class="hero-name">
+      Gayathri
+      <span>Narayanan</span>
+    </h1>
+    <p class="hero-tagline">
+      Orator. Performer. Future Advocate.<br/>
+      Building a life at the intersection of art, intellect, and justice.
+    </p>
+    <div class="hero-meta">
+      <span>Kanakia International School</span>
+      <span>Aspiring Lawyer</span>
+      <span>Mumbai</span>
+    </div>
+  </div>
+  <div class="hero-deco">GN</div>
+</header>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="box reveal">
+        <p class="box-label">Who I Am</p>
+        <p>I am Gayathri Narayanan — a student, speaker, performer, and leader from Mumbai. Whether on stage, on a debate podium, or on a sports field, I bring my whole self to everything I do. My passion for law drives me forward, and my love for the arts keeps me grounded.</p>
+      </div>
+      <div class="box reveal">
+        <p class="box-label">Where I'm Going</p>
+        <p>I am pursuing a career in Law, with a focus on understanding systems of justice and advocacy. Alongside this, I am upskilling with a course in Artificial Intelligence — because tomorrow's lawyers must understand tomorrow's world.</p>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem">
+      <div class="box reveal">
+        <p class="box-label">Technical & Professional Training</p>
+        <div class="training-row">
+          <span class="training-pill">HTML Coding</span>
+          <span class="training-pill">BlueJ / Java</span>
+          <span class="training-pill">Artificial Intelligence Course</span>
+          <span class="training-pill">Bharatnatyam — 5 Years</span>
+          <span class="training-pill">Karate — 5 Years</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section>
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <span class="skill-icon">💃</span>
+        <p class="skill-name">Dancing</p>
+        <p class="skill-desc">Classically trained in Bharatnatyam for five years, with a deep passion for Kpop and contemporary pop styles. Dance is my first language — expressive, disciplined, and alive.</p>
+        <span class="skill-tag">Bharatnatyam · Kpop · Pop</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <span class="skill-icon">🎵</span>
+        <p class="skill-name">Singing</p>
+        <p class="skill-desc">A natural performer who weaves music into her identity. Participated in school music festivals and brings a genuine musicality to every creative pursuit.</p>
+        <span class="skill-tag">Vocal Performance · Music Fest</span>
+      </div>
+
+      <div class="skill-card reveal">
+        <span class="skill-icon">🎤</span>
+        <p class="skill-name">Debate & Oratory</p>
+        <p class="skill-desc">A commanding speaker who has won interhouse debates twice in succession. Known for clarity, conviction, and the rare ability to hold a room — skills that point directly toward law.</p>
+        <span class="skill-tag">Public Speaking · Argumentation</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section>
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Achievements</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="achievements-list">
+
+      <div class="achievement reveal">
+        <span class="achievement-num">01</span>
+        <div class="achievement-content">
+          <p class="achievement-title">DSO Under-15 — School Representative</p>
+          <p class="achievement-detail">Selected to represent Kanakia International School in the District Sports Organisation Under-15 category — a testament to athletic dedication, teamwork, and competitive spirit.</p>
+        </div>
+      </div>
+
+      <div class="achievement reveal">
+        <span class="achievement-num">02</span>
+        <div class="achievement-content">
+          <p class="achievement-title">Interhouse Debate Champion — Two Consecutive Years</p>
+          <p class="achievement-detail">Won the school's Interhouse Debate Competition back-to-back, demonstrating exceptional oratory, research ability, and the capacity to argue any side of a complex issue with conviction and poise.</p>
+        </div>
+      </div>
+
+      <div class="achievement reveal">
+        <span class="achievement-num">03</span>
+        <div class="achievement-content">
+          <p class="achievement-title">School House Captain</p>
+          <p class="achievement-detail">Elected House Captain — a role built on trust, leadership, and the ability to inspire. Responsible for rallying peers, coordinating events, and representing the house with integrity and energy.</p>
+        </div>
+      </div>
+
+      <div class="achievement reveal">
+        <span class="achievement-num">04</span>
+        <div class="achievement-content">
+          <p class="achievement-title">School Music Festival — Participant</p>
+          <p class="achievement-detail">Took the stage at the School Music Fest, showcasing vocal talent and a love for performance before a live audience — adding another dimension to a multifaceted artistic profile.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section>
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Vision</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="box reveal" style="max-width: 780px;">
+      <p class="box-label">What Drives Me</p>
+      <p>
+        I believe in the power of voice — to argue, to perform, to lead, and to advocate. Law is not just a career to me; it is a calling. I want to build a future where I can use language, logic, and empathy as tools for justice. Every debate I've won, every stage I've stood on, every team I've led — it all points to one thing: I was made to speak up.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrapper">
+    <p class="footer-name">GAYATHRI NARAYANAN</p>
+    <p class="footer-copy">Kanakia International School · Mumbai · 2025</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
